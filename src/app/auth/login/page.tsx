@@ -1,9 +1,30 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+
+const demoUsers = [
+  {
+    email: "admin@pemda.demo",
+    password: "password123",
+    role: "Admin Bapenda",
+    name: "Rina Prasetyo",
+  },
+  {
+    email: "bendahara@pemda.demo",
+    password: "password123",
+    role: "Bendahara Daerah",
+    name: "Dimas Nugroho",
+  },
+  {
+    email: "warga@pemda.demo",
+    password: "password123",
+    role: "Masyarakat",
+    name: "Akun Warga",
+  },
+];
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -24,96 +45,70 @@ export default function LoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Simple authentication check (replace with real auth later)
-    if (!formData.email || !formData.password) {
-      alert("Mohon lengkapi email dan password!");
+    const normalizedEmail = formData.email.trim().toLowerCase();
+    const normalizedPassword = formData.password.trim();
+
+    if (!normalizedEmail || !normalizedPassword) {
+      alert("Mohon lengkapi email dan password.");
       return;
     }
 
-    // Demo credentials from README
-    const validCredentials = [
-      {
-        email: "owner@fynance.demo",
-        password: "password123",
-        role: "Business Owner",
-      },
-      { email: "staff@fynance.demo", password: "password123", role: "Staff" },
-    ];
-
-    const user = validCredentials.find(
-      (cred) =>
-        cred.email === formData.email && cred.password === formData.password
+    const user = demoUsers.find(
+      (item) =>
+        item.email.toLowerCase() === normalizedEmail &&
+        item.password === normalizedPassword
     );
 
-    if (user) {
-      // Mock authentication success
-      console.log("Login successful:", { ...formData, role: user.role });
-      alert(`Login berhasil sebagai ${user.role}! Mengarahkan ke dashboard...`);
-
-      // Store user info in localStorage for demo purposes
-      if (typeof window !== "undefined") {
-        localStorage.setItem(
-          "fynance_user",
-          JSON.stringify({
-            email: user.email,
-            role: user.role,
-            name:
-              user.role === "Business Owner" ? "Ahmad Sutanto" : "Staff Member",
-          })
-        );
-
-        // Redirect to dashboard
-        window.location.href = "/dashboard";
-      }
-    } else {
+    if (!user) {
       alert(
-        "Email atau password salah! \n\nCoba gunakan akun demo:\nEmail: owner@fynance.demo\nPassword: password123"
+        "Kredensial tidak valid. Gunakan akun demo: admin@pemda.demo / password123"
       );
+      return;
+    }
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem(
+        "sikapda_user",
+        JSON.stringify({ email: user.email, role: user.role, name: user.name })
+      );
+      window.location.href = "/dashboard";
     }
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
-      {/* Logo and Header */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
       <div className="text-center mb-8">
         <div className="mx-auto w-16 h-16 mb-4 flex items-center justify-center">
           <Image
             src="/logo.jpeg"
-            alt="Fynance Logo"
+            alt="SIKAPDA Logo"
             width={64}
             height={64}
             className="rounded-xl"
           />
         </div>
-        <h2 className="text-3xl font-bold text-gray-900">
-          Selamat Datang Kembali
-        </h2>
-        <p className="mt-2 text-gray-600">Masuk ke akun Fynance Anda</p>
+        <h2 className="text-3xl font-bold text-slate-900">Masuk ke SIKAPDA</h2>
+        <p className="mt-2 text-slate-600">
+          Sistem Informasi Keuangan, Aset, dan Pendapatan Daerah
+        </p>
       </div>
 
-      {/* Login Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
+          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
             Email
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Mail className="h-5 w-5 text-gray-400" />
-            </div>
+            <Mail className="h-5 w-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="email"
               name="email"
               type="email"
-              autoComplete="email"
               required
               value={formData.email}
               onChange={handleInputChange}
-              className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-              placeholder="Masukkan email Anda"
+              className="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg bg-slate-50"
+              placeholder="nama@pemda.go.id"
             />
           </div>
         </div>
@@ -121,115 +116,77 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-gray-700 mb-2"
+            className="block text-sm font-medium text-slate-700 mb-2"
           >
             Password
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Lock className="h-5 w-5 text-gray-400" />
-            </div>
+            <Lock className="h-5 w-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="password"
               name="password"
               type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
               required
               value={formData.password}
               onChange={handleInputChange}
-              className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-              placeholder="Masukkan password Anda"
+              className="block w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg bg-slate-50"
+              placeholder="Masukkan password"
             />
             <button
               type="button"
               className="absolute inset-y-0 right-0 pr-3 flex items-center"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={() => setShowPassword((prev) => !prev)}
             >
               {showPassword ? (
-                <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                <EyeOff className="h-5 w-5 text-slate-400" />
               ) : (
-                <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                <Eye className="h-5 w-5 text-slate-400" />
               )}
             </button>
           </div>
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
+          <label className="flex items-center text-sm text-slate-700">
             <input
               id="rememberMe"
               name="rememberMe"
               type="checkbox"
               checked={formData.rememberMe}
               onChange={handleInputChange}
-              className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              className="h-4 w-4 text-bi-600 border-slate-300 rounded"
             />
-            <label
-              htmlFor="rememberMe"
-              className="ml-2 block text-sm text-gray-700"
-            >
-              Ingat saya
-            </label>
-          </div>
+            <span className="ml-2">Ingat saya</span>
+          </label>
 
-          <Link
-            href="/auth/forgot-password"
-            className="text-sm text-green-600 hover:text-green-500"
-          >
+          <Link href="/auth/forgot-password" className="text-sm text-bi-700 hover:text-bi-600">
             Lupa password?
           </Link>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-green-500 hover:bg-green-600 text-white py-3 px-4 rounded-lg font-semibold transition-colors focus:ring-4 focus:ring-green-200"
+          className="w-full bg-bi-600 hover:bg-bi-700 text-white py-3 px-4 rounded-lg font-semibold"
         >
           Masuk
         </button>
       </form>
 
-      {/* Demo Credentials */}
-      <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-        <h4 className="text-sm font-semibold text-blue-900 mb-2">
-          🎯 Demo Account:
-        </h4>
-        <div className="text-xs text-blue-700 space-y-1">
-          <p>
-            <strong>Email:</strong> owner@fynance.demo
-          </p>
-          <p>
-            <strong>Password:</strong> password123
-          </p>
-          <p className="mt-2 text-blue-600">
-            Gunakan kredensial di atas untuk mengakses dashboard demo!
-          </p>
-        </div>
+      <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200 text-xs text-blue-800 space-y-1">
+        <p className="font-semibold">Akun demo:</p>
+        <p>admin@pemda.demo / password123 (Admin Bapenda)</p>
+        <p>bendahara@pemda.demo / password123 (Bendahara Daerah)</p>
+        <p>warga@pemda.demo / password123 (Masyarakat)</p>
       </div>
 
-      {/* Divider */}
-      <div className="mt-6">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-gray-500">Atau</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Register Link */}
-      <div className="mt-6 text-center">
-        <p className="text-gray-600">
-          Belum punya akun?{" "}
-          <Link
-            href="/auth/register"
-            className="text-green-600 hover:text-green-500 font-semibold"
-          >
-            Daftar sekarang
-          </Link>
-        </p>
+      <div className="mt-6 text-center text-sm text-slate-600">
+        Belum punya akun?{" "}
+        <Link href="/auth/register" className="text-bi-700 font-semibold hover:text-bi-600">
+          Daftar di sini
+        </Link>
       </div>
     </div>
   );
 }
+
+

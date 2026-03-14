@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -10,50 +10,37 @@ export default function ForgotPasswordPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
 
     if (!email) {
-      alert("Mohon masukkan email Anda!");
+      alert("Masukkan email terlebih dahulu.");
       return;
     }
 
     setIsLoading(true);
-
-    // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
       setIsSubmitted(true);
-      console.log("Reset password email sent to:", email);
-    }, 2000);
+    }, 1200);
   };
 
   if (isSubmitted) {
     return (
-      <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-        {/* Success Icon */}
-        <div className="mx-auto w-16 h-16 mb-4 flex items-center justify-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-            <CheckCircle className="w-8 h-8 text-green-600" />
-          </div>
+      <div className="bg-white rounded-xl shadow-lg p-8 text-center border border-slate-200">
+        <div className="mx-auto w-16 h-16 mb-4 flex items-center justify-center bg-bi-100 rounded-full">
+          <CheckCircle className="w-8 h-8 text-bi-700" />
         </div>
 
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Email Terkirim!
-        </h2>
-        <p className="text-gray-600 mb-6">
-          Kami telah mengirimkan instruksi reset password ke <br />
-          <strong>{email}</strong>
-        </p>
-        <p className="text-sm text-gray-500 mb-8">
-          Silakan periksa inbox email Anda dan ikuti instruksi untuk reset
-          password. Jika tidak ada di inbox, cek folder spam.
+        <h2 className="text-2xl font-bold text-slate-900 mb-3">Permintaan Dikirim</h2>
+        <p className="text-slate-600 mb-6">
+          Instruksi reset password telah dikirim ke <strong>{email}</strong>.
         </p>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           <Link
             href="/auth/login"
-            className="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center"
+            className="w-full bg-bi-600 hover:bg-bi-700 text-white font-medium py-3 px-4 rounded-lg block"
           >
             Kembali ke Login
           </Link>
@@ -62,9 +49,9 @@ export default function ForgotPasswordPage() {
               setIsSubmitted(false);
               setEmail("");
             }}
-            className="w-full text-green-600 hover:text-green-700 font-medium py-2 transition-colors"
+            className="w-full text-bi-700 hover:text-bi-600 font-medium py-2"
           >
-            Kirim Ulang Email
+            Kirim Ulang
           </button>
         </div>
       </div>
@@ -72,46 +59,39 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
-      {/* Logo and Header */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
       <div className="text-center mb-8">
         <div className="mx-auto w-16 h-16 mb-4 flex items-center justify-center">
           <Image
             src="/logo.jpeg"
-            alt="Fynance Logo"
+            alt="SIKAPDA"
             width={64}
             height={64}
             className="rounded-xl"
           />
         </div>
-        <h2 className="text-3xl font-bold text-gray-900">Lupa Password?</h2>
-        <p className="mt-2 text-gray-600">
-          Masukkan email Anda dan kami akan mengirimkan instruksi reset password
+        <h2 className="text-3xl font-bold text-slate-900">Lupa Password?</h2>
+        <p className="mt-2 text-slate-600">
+          Masukkan email akun SIKAPDA untuk menerima tautan reset password.
         </p>
       </div>
 
-      {/* Forgot Password Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            Email Address
+          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+            Email
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Mail className="h-5 w-5 text-gray-400" />
-            </div>
+            <Mail className="h-5 w-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="email"
               name="email"
               type="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 placeholder-gray-400"
-              placeholder="contoh@email.com"
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg"
+              placeholder="contoh@pemda.go.id"
             />
           </div>
         </div>
@@ -119,39 +99,27 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-green-500 hover:bg-green-600 disabled:bg-green-300 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center"
+          className="w-full bg-bi-600 hover:bg-bi-700 disabled:bg-bi-300 text-white font-medium py-3 px-4 rounded-lg"
         >
-          {isLoading ? (
-            <>
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-              Mengirim Email...
-            </>
-          ) : (
-            "Kirim Instruksi Reset"
-          )}
+          {isLoading ? "Mengirim..." : "Kirim Instruksi"}
         </button>
       </form>
 
-      {/* Back to Login */}
       <div className="mt-6 text-center">
         <Link
           href="/auth/login"
-          className="inline-flex items-center text-sm text-green-600 hover:text-green-700 font-medium transition-colors"
+          className="inline-flex items-center text-sm text-bi-700 hover:text-bi-600 font-medium"
         >
           <ArrowLeft className="w-4 h-4 mr-1" />
           Kembali ke Login
         </Link>
       </div>
 
-      {/* Demo Notice */}
-      <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
-        <h4 className="text-sm font-medium text-blue-800 mb-2">📧 Mode Demo</h4>
-        <p className="text-xs text-blue-600">
-          Ini adalah mode demo. Email reset password tidak akan benar-benar
-          dikirim. Gunakan akun demo: <strong>owner@fynance.demo</strong> untuk
-          testing.
-        </p>
+      <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200 text-xs text-blue-700">
+        Mode demo aktif. Untuk pengujian gunakan akun: <strong>admin@pemda.demo</strong>.
       </div>
     </div>
   );
 }
+
+

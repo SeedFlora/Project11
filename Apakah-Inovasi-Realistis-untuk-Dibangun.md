@@ -1,0 +1,3 @@
+﻿# Apakah Inovasi Realistis untuk Dibangun?
+
+Inovasi ini realistis untuk dibangun karena SIKAPDA menggunakan teknologi yang sudah matang dan dapat diimplementasikan secara bertahap, seperti aplikasi web, API, AI RAG lokal, dan ledger aset. Tim kami, sebagai mahasiswa Universitas Bina Nusantara dengan kompetensi software engineering, data, AI, dan UI/UX, sudah membuktikan kelayakan tersebut melalui prototype fungsional yang dapat dijalankan dan didemokan. Karena fondasi sistem, alur data, dan fitur inti sudah tersedia, pengembangan lanjutan menuju integrasi data nyata, peningkatan keamanan, dan pilot project bersama pemerintah daerah menjadi langkah yang masuk akal.

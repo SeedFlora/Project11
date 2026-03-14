@@ -1,0 +1,3 @@
+﻿# Posisi Solusi Dibanding Pendekatan atau Produk yang Sudah Ada
+
+Di pasar sudah ada dashboard keuangan daerah, kanal pembayaran digital, dan aplikasi pencatatan aset, tetapi umumnya berjalan terpisah. SIKAPDA melampaui pendekatan tersebut dengan menghubungkan pemungutan pajak, transparansi cashflow publik, pemantauan proyek berbasis foto dan GPS, AI RAG untuk pertanyaan perpajakan, serta registri aset bernilai tinggi berbasis blockchain/ledger dalam satu alur. Jadi, SIKAPDA bukan hanya alat administrasi internal, tetapi platform yang memperkuat pengawasan publik, verifikasi lapangan, dan audit trail aset secara lebih terpadu, transparan, dan relevan untuk kebutuhan pemerintah daerah Indonesia.

@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, EyeOff, Mail, Lock, User, Building } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, User, Building2, IdCard } from "lucide-react";
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,296 +11,303 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
-    businessName: "",
-    role: "owner",
+    institution: "",
+    identityNumber: "",
+    role: "operator",
     password: "",
     confirmPassword: "",
     agreeToTerms: false,
   });
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    const { name, value, type } = e.target;
-    const checked = (e.target as HTMLInputElement).checked;
+    const { name, value, type } = event.target;
+    const checked = (event.target as HTMLInputElement).checked;
+
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
 
-    // Basic form validation
     if (
       !formData.fullName ||
       !formData.email ||
-      !formData.businessName ||
+      !formData.institution ||
+      !formData.identityNumber ||
       !formData.password ||
       !formData.confirmPassword
     ) {
-      alert("Mohon lengkapi semua field yang diperlukan!");
+      alert("Semua field wajib diisi.");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Password dan konfirmasi password tidak sama!");
+      alert("Password dan konfirmasi password tidak sama.");
       return;
     }
 
     if (!formData.agreeToTerms) {
-      alert("Mohon setujui syarat dan ketentuan!");
+      alert("Anda harus menyetujui syarat penggunaan.");
       return;
     }
 
-    // Mock registration success
-    console.log("Registration successful:", formData);
-    alert("Registrasi berhasil! Mengarahkan ke dashboard...");
-
-    // Redirect to dashboard
     if (typeof window !== "undefined") {
+      const roleLabel: Record<string, string> = {
+        admin: "Admin Bapenda",
+        operator: "Operator Pemda",
+        auditor: "Auditor Internal",
+        warga: "Masyarakat",
+      };
+
+      localStorage.setItem(
+        "sikapda_user",
+        JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          role: roleLabel[formData.role] || "Operator Pemda",
+        })
+      );
+
       window.location.href = "/dashboard";
     }
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8">
-      {/* Logo and Header */}
+    <div className="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
       <div className="text-center mb-8">
         <div className="mx-auto w-16 h-16 mb-4 flex items-center justify-center">
           <Image
             src="/logo.jpeg"
-            alt="Fynance Logo"
+            alt="SIKAPDA"
             width={64}
             height={64}
             className="rounded-xl"
           />
         </div>
-        <h2 className="text-3xl font-bold text-gray-900">
-          Bergabung dengan Fynance
-        </h2>
-        <p className="mt-2 text-gray-600">
-          Mulai kelola bisnis UMKM Anda hari ini
+        <h2 className="text-3xl font-bold text-slate-900">Registrasi SIKAPDA</h2>
+        <p className="mt-2 text-slate-600">
+          Daftarkan akun pengelola keuangan daerah atau akun pemantau publik.
         </p>
       </div>
 
-      {/* Registration Form */}
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="fullName"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Nama Lengkap
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <User className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                required
-                value={formData.fullName}
-                onChange={handleInputChange}
-                className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-                placeholder="Nama lengkap Anda"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="businessName"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Nama Bisnis
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Building className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                id="businessName"
-                name="businessName"
-                type="text"
-                required
-                value={formData.businessName}
-                onChange={handleInputChange}
-                className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-                placeholder="Nama bisnis/toko Anda"
-              />
-            </div>
-          </div>
+          <InputField
+            id="fullName"
+            name="fullName"
+            label="Nama Lengkap"
+            value={formData.fullName}
+            onChange={handleInputChange}
+            placeholder="Nama Anda"
+            icon={<User className="h-5 w-5 text-slate-400" />}
+          />
+          <InputField
+            id="institution"
+            name="institution"
+            label="Instansi / Komunitas"
+            value={formData.institution}
+            onChange={handleInputChange}
+            placeholder="BAPENDA / Warga"
+            icon={<Building2 className="h-5 w-5 text-slate-400" />}
+          />
         </div>
 
-        <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            Email
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Mail className="h-5 w-5 text-gray-400" />
-            </div>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={formData.email}
-              onChange={handleInputChange}
-              className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-              placeholder="email@example.com"
-            />
-          </div>
-        </div>
+        <InputField
+          id="email"
+          name="email"
+          label="Email"
+          value={formData.email}
+          onChange={handleInputChange}
+          placeholder="email@pemda.go.id"
+          type="email"
+          icon={<Mail className="h-5 w-5 text-slate-400" />}
+        />
+
+        <InputField
+          id="identityNumber"
+          name="identityNumber"
+          label="NIP / NIK"
+          value={formData.identityNumber}
+          onChange={handleInputChange}
+          placeholder="Masukkan NIP/NIK"
+          icon={<IdCard className="h-5 w-5 text-slate-400" />}
+        />
 
         <div>
-          <label
-            htmlFor="role"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            Role
+          <label className="block text-sm font-medium text-slate-700 mb-2" htmlFor="role">
+            Peran Akun
           </label>
           <select
             id="role"
             name="role"
             value={formData.role}
             onChange={handleInputChange}
-            className="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
+            className="w-full px-3 py-3 border border-slate-300 rounded-lg bg-slate-50"
           >
-            <option value="owner">Business Owner</option>
-            <option value="staff">Staff</option>
+            <option value="admin">Admin Bapenda</option>
+            <option value="operator">Operator Pemda</option>
+            <option value="auditor">Auditor Internal</option>
+            <option value="warga">Masyarakat</option>
           </select>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Password
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Lock className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                required
-                value={formData.password}
-                onChange={handleInputChange}
-                className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-                placeholder="Minimal 8 karakter"
-              />
-              <button
-                type="button"
-                className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                ) : (
-                  <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                )}
-              </button>
-            </div>
-          </div>
+          <PasswordField
+            id="password"
+            name="password"
+            label="Password"
+            value={formData.password}
+            onChange={handleInputChange}
+            placeholder="Minimal 8 karakter"
+            show={showPassword}
+            onToggle={() => setShowPassword((prev) => !prev)}
+          />
 
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Konfirmasi Password
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Lock className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                id="confirmPassword"
-                name="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                required
-                value={formData.confirmPassword}
-                onChange={handleInputChange}
-                className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 bg-gray-50 focus:bg-white transition-colors"
-                placeholder="Ulangi password"
-              />
-              <button
-                type="button"
-                className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                ) : (
-                  <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                )}
-              </button>
-            </div>
-          </div>
+          <PasswordField
+            id="confirmPassword"
+            name="confirmPassword"
+            label="Konfirmasi Password"
+            value={formData.confirmPassword}
+            onChange={handleInputChange}
+            placeholder="Ulangi password"
+            show={showConfirmPassword}
+            onToggle={() => setShowConfirmPassword((prev) => !prev)}
+          />
         </div>
 
-        <div className="flex items-start">
+        <label className="flex items-start text-sm text-slate-700">
           <input
             id="agreeToTerms"
             name="agreeToTerms"
             type="checkbox"
             checked={formData.agreeToTerms}
             onChange={handleInputChange}
-            className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded mt-1"
-            required
+            className="h-4 w-4 mt-1 text-bi-600 border-slate-300 rounded"
           />
-          <label
-            htmlFor="agreeToTerms"
-            className="ml-2 block text-sm text-gray-700"
-          >
-            Saya setuju dengan{" "}
-            <Link href="/terms" className="text-green-600 hover:text-green-500">
-              Syarat & Ketentuan
-            </Link>{" "}
-            dan{" "}
-            <Link
-              href="/privacy"
-              className="text-green-600 hover:text-green-500"
-            >
-              Kebijakan Privasi
-            </Link>
-          </label>
-        </div>
+          <span className="ml-2">
+            Saya menyetujui penggunaan data untuk tujuan transparansi dan audit
+            keuangan daerah.
+          </span>
+        </label>
 
         <button
           type="submit"
-          className="w-full bg-green-500 hover:bg-green-600 text-white py-3 px-4 rounded-lg font-semibold transition-colors focus:ring-4 focus:ring-green-200"
+          className="w-full bg-bi-600 hover:bg-bi-700 text-white py-3 px-4 rounded-lg font-semibold"
         >
-          Daftar Sekarang
+          Daftarkan Akun
         </button>
       </form>
 
-      {/* Login Link */}
-      <div className="mt-6 text-center">
-        <p className="text-gray-600">
-          Sudah punya akun?{" "}
-          <Link
-            href="/auth/login"
-            className="text-green-600 hover:text-green-500 font-semibold"
-          >
-            Masuk di sini
-          </Link>
-        </p>
+      <div className="mt-6 text-center text-sm text-slate-600">
+        Sudah punya akun?{" "}
+        <Link href="/auth/login" className="text-bi-700 font-semibold hover:text-bi-600">
+          Masuk sekarang
+        </Link>
       </div>
     </div>
   );
 }
+
+function InputField({
+  id,
+  name,
+  label,
+  value,
+  onChange,
+  placeholder,
+  icon,
+  type = "text",
+}: {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder: string;
+  icon: React.ReactNode;
+  type?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-2">
+        {label}
+      </label>
+      <div className="relative">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          {icon}
+        </div>
+        <input
+          id={id}
+          name={name}
+          type={type}
+          required
+          value={value}
+          onChange={onChange}
+          className="w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg bg-slate-50"
+          placeholder={placeholder}
+        />
+      </div>
+    </div>
+  );
+}
+
+function PasswordField({
+  id,
+  name,
+  label,
+  value,
+  onChange,
+  placeholder,
+  show,
+  onToggle,
+}: {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder: string;
+  show: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-2">
+        {label}
+      </label>
+      <div className="relative">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <Lock className="h-5 w-5 text-slate-400" />
+        </div>
+        <input
+          id={id}
+          name={name}
+          type={show ? "text" : "password"}
+          required
+          value={value}
+          onChange={onChange}
+          className="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg bg-slate-50"
+          placeholder={placeholder}
+        />
+        <button
+          type="button"
+          className="absolute inset-y-0 right-0 pr-3 flex items-center"
+          onClick={onToggle}
+        >
+          {show ? (
+            <EyeOff className="h-5 w-5 text-slate-400" />
+          ) : (
+            <Eye className="h-5 w-5 text-slate-400" />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+

@@ -1,0 +1,3 @@
+﻿# Teknologi Utama yang Digunakan
+
+Teknologi utama yang digunakan dalam SIKAPDA adalah aplikasi web berbasis Next.js, TypeScript, dan Tailwind CSS untuk dashboard internal dan portal transparansi publik. Solusi ini memanfaatkan AI berbasis Retrieval-Augmented Generation (RAG) dengan Ollama sebagai local LLM untuk menjawab pertanyaan perpajakan daerah. Data analytics digunakan untuk menampilkan cashflow, kontribusi pajak, dan progres proyek. Sistem juga memakai API backend lokal untuk sinkronisasi data proyek, foto, dan GPS, serta pendekatan blockchain/ledger untuk pencatatan aset bernilai tinggi seperti BPKB, sertifikat rumah, dan aset mewah agar jejak audit lebih kuat dan mudah diverifikasi.

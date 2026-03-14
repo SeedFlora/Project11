@@ -1,0 +1,3 @@
+﻿# Apa yang Membuat Solusi Ini Berbeda?
+
+Yang membedakan SIKAPDA adalah integrasi empat fungsi yang biasanya terpisah: digitalisasi pendapatan daerah, transparansi cashflow publik, pemantauan proyek pembangunan berbasis foto dan GPS, serta registri aset bernilai tinggi berbasis blockchain/ledger. Solusi ini tidak hanya menampilkan angka, tetapi juga bukti visual penggunaan pajak melalui peta dan timeline progres proyek. Di sisi kebijakan, AI berbasis RAG dirancang khusus untuk pertanyaan perpajakan daerah sehingga lebih relevan dan terarah. Kombinasi ini menjadikan SIKAPDA bukan sekadar dashboard keuangan, tetapi platform pengawasan publik yang lebih dapat diverifikasi dan dipercaya.

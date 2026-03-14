@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Remove appDir from experimental as it's now default in Next.js 13+
+  output: 'standalone',
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 module.exports = nextConfig;

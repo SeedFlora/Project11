@@ -1,0 +1,3 @@
+﻿# Dampak Jangka Pendek dan Menengah
+
+Dalam jangka pendek, SIKAPDA membantu pemerintah daerah merapikan data pendapatan, belanja, proyek, dan aset dalam satu dashboard, sekaligus membuka transparansi cashflow, foto proyek, dan GPS kepada masyarakat. Dalam jangka menengah, solusi ini dapat meningkatkan kepatuhan pajak, memperkuat pengawasan publik, mempercepat respons kebijakan melalui AI RAG, dan membangun jejak audit aset yang lebih kuat melalui blockchain/ledger. Dampaknya adalah tata kelola keuangan daerah menjadi lebih akuntabel, efisien, dan dipercaya, sekaligus mendukung transformasi ekonomi digital Indonesia.

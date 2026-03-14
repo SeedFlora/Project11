@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -9,9 +9,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Fynance - UMKM Financial Management Platform",
+  title: "SIKAPDA - Sistem Informasi Keuangan, Aset, dan Pendapatan Daerah",
   description:
-    "Comprehensive platform for small and medium enterprises to manage finances, inventory, cashier system, and business networking.",
+    "Platform elektronifikasi keuangan daerah untuk pemungutan pendapatan cerdas dan transparansi cashflow pemerintah.",
 };
 
 export default function RootLayout({

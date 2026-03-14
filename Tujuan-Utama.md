@@ -1,0 +1,3 @@
+# Tujuan Utama
+
+Tujuan utama SIKAPDA adalah meningkatkan transparansi, efisiensi, dan akuntabilitas pengelolaan keuangan daerah melalui digitalisasi pendapatan, publikasi cashflow masuk dan keluar, serta pencatatan aset bernilai tinggi. Target spesifiknya meliputi: memudahkan pemerintah daerah memantau realisasi pendapatan dan belanja secara terpusat, memberi masyarakat akses yang jelas terhadap penggunaan pajak, menyediakan asisten kebijakan untuk pertanyaan seputar pajak daerah, serta membangun jejak audit aset seperti BPKB dan sertifikat rumah agar lebih aman, mudah diverifikasi, dan mendukung kepercayaan pada ekosistem keuangan digital Indonesia.
